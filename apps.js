@@ -4,7 +4,7 @@ const apps = [
     "name": "Globe Quiz: Flags & Capitals",
     "id": "countryquiz",
     "type": "Game",
-    "description": "A world of flags and capitals.",
+    "description": "Quiz yourself on flags, capitals and world maps. Play offline or connect to Google Play Games for leaderboards and achievements.",
     "icon": "https://play-lh.googleusercontent.com/Os9Tj8nGE4eihN5ZJ0KmrvwMW8CITwqwZlBc1ldVDXM5nFc3y-14RtCHBmLX73xvZRiZdSSVqf6Qh9vrTs5tBA=s256-rw",
     "policy": "countryquiz.html",
     "category": "Trivia"
