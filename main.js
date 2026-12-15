@@ -1,77 +1,29 @@
+const featured = document.querySelector('#featured');
 const list = document.querySelector('#app-list');
+const template = document.querySelector('#project');
 
 for (const app of apps) {
-  const card = document.createElement('article');
-  card.className = 'app-card';
-
-  const button = document.createElement('button');
-  button.className = 'card-toggle';
-  button.type = 'button';
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-controls', app.id + '-links');
-  button.setAttribute('aria-labelledby', app.id + '-name');
-  button.setAttribute('aria-describedby', app.id + '-summary');
-
-  const artwork = document.createElement('span');
-  artwork.className = 'app-artwork';
-  artwork.setAttribute('aria-hidden', 'true');
-
-  const fallback = document.createElement('span');
-  fallback.className = 'fallback';
-  fallback.textContent = app.name.charAt(0);
-
-  const icon = document.createElement('img');
-  icon.className = 'app-icon';
-  icon.alt = '';
-  icon.loading = 'lazy';
-  icon.addEventListener('load', () => {
-    fallback.hidden = true;
-    icon.classList.add('is-loaded');
-  });
-  artwork.append(fallback, icon);
-  icon.src = app.icon;
-
-  const info = document.createElement('span');
-  info.className = 'app-info';
-  const category = document.createElement('span');
-  category.className = 'category';
-  category.textContent = app.type + ' · ' + app.category;
-  const title = document.createElement('strong');
-  title.id = app.id + '-name';
-  title.textContent = app.name;
-  const description = document.createElement('span');
-  description.className = 'app-description';
-  description.id = app.id + '-summary';
-  description.textContent = app.description;
-  info.append(category, title, description);
-  const plus = document.createElement('span');
-  plus.className = 'plus';
-  plus.setAttribute('aria-hidden', 'true');
-  plus.textContent = '+';
-  button.append(artwork, info, plus);
-
-  const actions = document.createElement('div');
-  actions.className = 'actions';
-  actions.id = app.id + '-links';
-  actions.hidden = true;
-
-  const play = document.createElement('a');
-  play.className = 'play-link';
+  const card = template.content.firstElementChild.cloneNode(true);
+  if (app.banner) {
+    const banner = new Image(1024, 500);
+    banner.className = 'app-banner';
+    banner.alt = '';
+    banner.src = app.banner;
+    card.prepend(banner);
+  }
+  card.querySelector('.app-icon').src = 'images/' + app.id + '.webp';
+  const heading = document.createElement(app.banner ? 'h2' : 'h3');
+  heading.textContent = app.name;
+  const summary = card.querySelector('p');
+  summary.before(heading);
+  summary.textContent = app.description;
+  const play = card.querySelector('.play-link');
   play.href = 'https://play.google.com/store/apps/details?id=com.myniprojects.' + app.id;
-  play.textContent = 'Google Play';
-  play.target = '_blank';
-  play.rel = 'noopener noreferrer';
-
-  const policy = document.createElement('a');
-  policy.href = app.policy;
-  policy.textContent = 'Privacy & Terms';
-  actions.append(play, policy);
-
-  button.addEventListener('click', () => {
-    const expanded = actions.hidden;
-    button.setAttribute('aria-expanded', String(expanded));
-    actions.hidden = !expanded;
-  });
-  card.append(button, actions);
-  list.append(card);
+  play.setAttribute('aria-label', app.name + ' on Google Play');
+  const policy = card.querySelector('.policy-link');
+  policy.href = app.policy || app.id + '.html';
+  policy.setAttribute('aria-label', 'Privacy & Terms for ' + app.name);
+  (app.banner ? featured : list).append(card);
 }
+
+document.querySelector('.section-title').hidden = !list.childElementCount;

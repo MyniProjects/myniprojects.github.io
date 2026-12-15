@@ -3,58 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent Android games and apps by MyniProjects.">
-  <title>MyniProjects — Games &amp; Apps</title>
+  <meta name="description" content="Small Android apps and games by MyniProjects, with links to Google Play and each project's privacy policy.">
+  <title>MyniProjects — Android apps and games</title>
   <link rel="stylesheet" href="styles.css">
   <script src="apps.js" defer></script>
   <script src="main.js" defer></script>
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 </head>
-<body>
+<body class="home">
   <header class="header wrap">
     <a class="brand" href="index.html" aria-label="MyniProjects home">
       <span class="brand-mark" aria-hidden="true">m<span>.</span></span>
-      <span>MyniProjects</span>
+      <span><span class="myni">Myni</span>Projects</span>
     </a>
     <nav aria-label="Main">
       <a href="#apps">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
-  <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Independent Android projects</p>
-        <h1>Made for the<br><em>fun of it.</em></h1>
-        <p class="intro">A few games and apps I made in my spare time. Some are new, some were made a long time ago.</p>
-        <a class="hero-link" href="#apps">Explore the projects <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="art-center">m<span>.</span></div>
-        <span class="art-dot dot-one"></span>
-        <span class="art-dot dot-two"></span>
-        <span class="art-dot dot-three"></span>
-      </div>
+  <main class="wrap">
+    <h1 id="projects-heading"><span class="myni">My</span> mi<span class="myni">ni</span> <em>projects.</em></h1>
+    <p class="intro">A few Android apps and games I made in my spare time.</p>
+    <section id="apps" aria-labelledby="projects-heading" tabindex="-1">
+      <div id="featured" class="app-grid"></div>
+      <h2 class="section-title" hidden>More projects</h2>
+      <div id="app-list" class="app-grid"></div>
+      <noscript><p>Enable JavaScript to see the project list.</p></noscript>
     </section>
-    <section class="projects" id="apps" aria-labelledby="projects-heading" tabindex="-1">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="projects-heading">Things I've made<span>.</span></h2>
-          <p>Open a project for store and privacy links.</p>
-        </div>
-        <div id="app-list" class="app-grid"></div>
-        <noscript><p>Enable JavaScript to see the project list.</p></noscript>
-      </div>
-    </section>
-    <section class="contact wrap" id="contact" aria-labelledby="contact-heading" tabindex="-1">
+    <section class="contact" id="contact" aria-labelledby="contact-heading" tabindex="-1">
       <h2 id="contact-heading">Have a question<span>?</span></h2>
       <a href="mailto:myniprojects@gmail.com">myniprojects@gmail.com</a>
     </section>
   </main>
   <footer class="footer wrap">
     <span>© MyniProjects</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
+  <template id="project">
+    <article class="app-card">
+      <div class="app-info">
+        <img class="app-icon" alt="" width="52" height="52">
+        <div>
+          <p></p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="play-link" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="17" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 1.4v17.2l8.6-8.6zM2 .6l8.5 8.5 2.3-2.3L3 .9Q2.6.6 2 .6zm0 18.8 8.5-8.5 2.3 2.3L3 19.1q-.4.3-1 .3zM11.4 10l2.5 2.5 3.1-1.8q.9-.7 0-1.4l-3.1-1.8z"/>
+          </svg>
+          Google Play
+        </a>
+        <a class="policy-link">Privacy &amp; Terms</a>
+      </div>
+    </article>
+  </template>
 </body>
 </html>
