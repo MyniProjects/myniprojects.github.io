@@ -11,7 +11,7 @@ for (const app of apps) {
     banner.src = app.banner;
     card.prepend(banner);
   }
-  card.querySelector('.app-icon').src = 'images/' + app.id + '.webp';
+  card.querySelector('.app-icon').src = app.icon || 'images/' + app.id + '.webp';
   const heading = document.createElement(app.banner ? 'h2' : 'h3');
   heading.textContent = app.name;
   const summary = card.querySelector('p');

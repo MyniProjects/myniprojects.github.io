@@ -48,11 +48,12 @@ const apps = [
     description: "Match card pairs in 12 languages."
   },
   {
-    name: "Virus Killer",
+    name: "Virus Killer: Idle Clicker",
     id: "viruskiller",
+    icon: "viruskiller-v2.webp",
     type: "Game",
     category: "Casual",
-    description: "Tap to clear the lab of viruses."
+    description: "Battle 14 cartoon viruses, upgrade your attacks and earn coins in your sleep."
   },
   {
     name: "Stirling Calculator",
